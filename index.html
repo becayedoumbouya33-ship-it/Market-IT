@@ -1,0 +1,332 @@
+!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Digital Garage - Formation Gratuite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4285f4;
+            --success: #34a853;
+            --warning: #fbbc05;
+            --danger: #ea4335;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); }
+        .navbar { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-link { font-weight: 500; }
+        .hero { background: linear-gradient(135deg, #4285f4, #34a853); color: white; padding: 100px 0; }
+        .module-card { transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
+        .module-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(66,133,244,0.2); }
+        .progress-bar { transition: width 0.4s ease; }
+        .lesson-card { transition: all 0.3s ease; }
+        .lesson-card:hover { border-color: var(--primary); background: #f0f7ff; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .badge-complete { background: var(--success); color: white; }
+        .heart { cursor: pointer; transition: transform 0.2s; }
+        .heart.liked { color: #ea4335; animation: pop 0.3s; }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) { .hero { padding: 60px 0; } }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-3" href="#">Marketing Digital Garage</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modules">Modules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex">
+                    <input type="text" id="searchInput" class="form-control me-2" placeholder="Rechercher une leçon..." style="max-width: 250px;">
+                    <button class="btn btn-outline-primary" onclick="showFavorites()"><i class="fas fa-heart"></i> Favoris (<span id="favCount">0</span>)</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="accueil" class="hero text-center fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Apprenez le Marketing Digital Gratuitement</h1>
+            <p class="lead mb-4">Inspiré de Google Digital Garage • Modules progressifs • Vidéos francophones • Ressources PDF • Progression & Badges</p>
+            <a href="#modules" class="btn btn-light btn-lg px-5 py-3 fw-semibold">Commencer maintenant</a>
+            <div class="mt-4">
+                <small>Par un professeur passionné d'IA, tech & livres • Marseille, France</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Grid (Accueil) -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Nos 5 Modules de Formation</h2>
+            <div class="row g-4" id="modulesGrid">
+                <!-- Cards générées par JS ou statiques ; ici statiques pour simplicité -->
+                <div class="col-md-4 col-lg-3">
+                    <div class="card module-card h-100 border-0 shadow-sm" onclick="document.getElementById('seoModule').scrollIntoView({behavior: 'smooth'})">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3 text-primary"><i class="fas fa-search fa-3x"></i></div>
+                            <h5>SEO</h5>
+                            <p class="text-muted small">Référencement naturel</p>
+                            <div class="progress mt-3" style="height: 6px;"><div class="progress-bar bg-primary" id="prog-seo" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Répétez pour les 4 autres : Réseaux Sociaux (fa-share-alt), Email (fa-envelope), Google Ads (fa-ad), Analytics (fa-chart-line) -->
+                <!-- Pour brevité, ajoutez manuellement les 4 autres cards similaires avec ids prog-reseaux, prog-email, prog-ads, prog-analytics -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Détails (Accordéons) -->
+    <section id="modules" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="mb-4">Modules de Formation</h2>
+
+            <!-- Module SEO -->
+            <div class="accordion mb-4" id="seoAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#seoCollapse">
+                            <strong>SEO (Référencement Naturel)</strong> <span class="badge bg-secondary ms-2">3 leçons</span>
+                            <div class="ms-auto"><div class="progress w-100" style="height:8px; max-width:150px;"><div class="progress-bar" id="progress-seo" style="width:0%"></div></div></div>
+                        </button>
+                    </h2>
+                    <div id="seoCollapse" class="accordion-collapse collapse" data-bs-parent="#seoAccordion">
+                        <div class="accordion-body">
+                            <!-- Leçon 1 -->
+                            <div class="lesson-card border rounded p-3 mb-3" data-module="seo" data-title="Bases du SEO">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6>Leçon 1 : Bases du SEO - Comment référencer un site</h6>
+                                        <small class="text-muted">Vidéo francophone • Durée ~20min</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-danger heart" onclick="toggleFavorite(this, 'Bases du SEO')"><i class="far fa-heart"></i></button>
+                                        <input type="checkbox" class="form-check-input ms-2" onchange="updateProgress('seo')">
+                                    </div>
+                                </div>
+                                <div class="video-container mt-3">
+                                    <iframe src="https://www.youtube.com/embed/htwGswu6mQ0" title="SEO bases" allowfullscreen></iframe>
+                                </div>
+                                <a href="https://example.com/ressources/seo-bases.pdf" class="btn btn-sm btn-primary mt-2" download><i class="fas fa-download"></i> Télécharger PDF</a>
+                            </div>
+
+                            <!-- Leçon 2 : Mots-clés -->
+                            <div class="lesson-card border rounded p-3 mb-3" data-module="seo" data-title="Recherche de mots-clés">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6>Leçon 2 : Choisir ses mots-clés SEO</h6>
+                                        <small class="text-muted">Stratégie + outils</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-danger heart" onclick="toggleFavorite(this, 'Mots-clés SEO')"><i class="far fa-heart"></i></button>
+                                        <input type="checkbox" class="form-check-input ms-2" onchange="updateProgress('seo')">
+                                    </div>
+                                </div>
+                                <div class="video-container mt-3">
+                                    <iframe src="https://www.youtube.com/embed/PhyBrRa2Z2k" title="Mots-clés" allowfullscreen></iframe>
+                                </div>
+                                <a href="https://example.com/ressources/mots-cles.pdf" class="btn btn-sm btn-primary mt-2" download><i class="fas fa-download"></i> Télécharger PDF</a>
+                            </div>
+
+                            <!-- Leçon 3 : On-Page -->
+                            <div class="lesson-card border rounded p-3" data-module="seo" data-title="SEO On-Page">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6>Leçon 3 : Optimisation On-Page</h6>
+                                        <small class="text-muted">Contenu & technique sur site</small>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-danger heart" onclick="toggleFavorite(this, 'SEO On-Page')"><i class="far fa-heart"></i></button>
+                                        <input type="checkbox" class="form-check-input ms-2" onchange="updateProgress('seo')">
+                                    </div>
+                                </div>
+                                <div class="video-container mt-3">
+                                    <iframe src="https://www.youtube.com/embed/da6DYb8e_dg" title="On-Page SEO" allowfullscreen></iframe>
+                                </div>
+                                <a href="https://example.com/ressources/onpage.pdf" class="btn btn-sm btn-primary mt-2" download><i class="fas fa-download"></i> Télécharger PDF</a>
+                                <div class="mt-3"><small>Playlist recommandée : vidéos Abondance / WebRankInfo</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Répétez structure similaire pour les 4 autres modules (Réseaux Sociaux, Email Marketing, Google Ads, Analytics) -->
+            <!-- Exemple abrégé pour Réseaux Sociaux (ajoutez pleinement dans votre code) -->
+            <div class="accordion mb-4" id="reseauxAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reseauxCollapse"><strong>Réseaux Sociaux</strong> ... </button></h2>
+                    <div id="reseauxCollapse" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <!-- Leçon 1 : Tutoriel complet -->
+                            <div class="lesson-card ...">
+                                ... iframe src="https://www.youtube.com/embed/i-p7ydVPfgo" ...
+                                <!-- Boutons favoris/checkbox/PDF similaires -->
+                            </div>
+                            <!-- Leçon 2 Instagram: https://www.youtube.com/embed/WOZ6QQfzJ6s -->
+                            <!-- Leçon 3 LinkedIn: https://www.youtube.com/embed/mM9pkfV4qXs -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ajoutez identiquement pour Email Marketing (vidéos Mailchimp ymJkqSdi4hk, EUzl-A0TUyo, LvJl9myl5wg), Google Ads (qbHJMFfzujo, PzKdMEpAmnE, PUksd-PXFsU), Analytics (D0d8GZAbnaw, Hf9zMQ0871w, Zy36DlPtugo) -->
+            <!-- Utilisez les mêmes patterns pour progress bars ids : progress-reseaux, etc. -->
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="apropos" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2>À propos de moi</h2>
+                    <p>Professeur d'anglais en ligne depuis 3 mois, basé à Marseille, France. Passionné par l'IA, la tech et les livres.</p>
+                    <p>J'ai créé cette plateforme pour partager des ressources marketing de qualité accessibles à tous. Inspiré par Google Digital Garage, tout est gratuit, progressif et en français.</p>
+                    <div class="mt-4">
+                        <p><strong>Contact :</strong></p>
+                        <p>Email : <a href="mailto:bdoumbouya045@gmail.com">bdoumbouya045@gmail.com</a></p>
+                        <p>Téléphone : <a href="tel:+33758302015">+33 7 58 30 20 15</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://via.placeholder.com/500x300?text=Photo+Profil+Marseille" class="img-fluid rounded shadow" alt="Profil">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Contactez-moi</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form action="https://formspree.io/f/votre-id" method="POST"> <!-- Remplacez par votre endpoint réel -->
+                        <div class="mb-3"><input type="text" class="form-control" name="name" placeholder="Votre nom" required></div>
+                        <div class="mb-3"><input type="email" class="form-control" name="email" placeholder="Votre email" required></div>
+                        <div class="mb-3"><textarea class="form-control" name="message" rows="5" placeholder="Votre message" required></textarea></div>
+                        <button type="submit" class="btn btn-primary px-5">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container text-center">
+            <p>© 2026 Marketing Digital Garage • Ressources gratuites • Tous droits réservés</p>
+            <p>Marseille, France • <a href="mailto:bdoumbouya045@gmail.com" class="text-light">bdoumbouya045@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal Favoris -->
+    <div class="modal fade" id="favoritesModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Mes favoris</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body" id="favoritesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Search
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase().trim();
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                const title = card.dataset.title ? card.dataset.title.toLowerCase() : '';
+                card.style.display = title.includes(term) || !term ? 'block' : 'none';
+            });
+        });
+
+        // Favoris
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        function updateFavCount() { document.getElementById('favCount').textContent = favorites.length; }
+        function toggleFavorite(btn, title) {
+            const icon = btn.querySelector('i');
+            const isLiked = icon.classList.contains('fas');
+            if (isLiked) {
+                icon.classList.remove('fas', 'text-danger');
+                icon.classList.add('far');
+                favorites = favorites.filter(t => t !== title);
+            } else {
+                icon.classList.remove('far');
+                icon.classList.add('fas', 'text-danger');
+                favorites.push(title);
+                btn.classList.add('liked');
+                setTimeout(() => btn.classList.remove('liked'), 300);
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavCount();
+        }
+        function showFavorites() {
+            const list = document.getElementById('favoritesList');
+            list.innerHTML = favorites.length ? '' : '<p class="text-muted">Aucun favori pour l\'instant.</p>';
+            favorites.forEach(title => {
+                const div = document.createElement('div');
+                div.className = 'd-flex justify-content-between border-bottom py-2';
+                div.innerHTML = `<span>\( {title}</span><button class="btn btn-sm btn-outline-secondary" onclick="removeFav(' \){title}')">Retirer</button>`;
+                list.appendChild(div);
+            });
+            new bootstrap.Modal(document.getElementById('favoritesModal')).show();
+        }
+        function removeFav(title) {
+            favorites = favorites.filter(t => t !== title);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavCount();
+            showFavorites(); // refresh modal
+            // Reset hearts in DOM if needed
+        }
+        updateFavCount();
+
+        // Progression simple (checkboxes par module)
+        function updateProgress(module) {
+            const checks = document.querySelectorAll(`[data-module="${module}"] input[type="checkbox"]:checked`).length;
+            const totalLessons = 3; // ajustez si 4
+            const percent = Math.round((checks / totalLessons) * 100);
+            const bar = document.getElementById(`progress-${module}`);
+            if (bar) bar.style.width = percent + '%';
+            // Badge example
+            if (percent >= 70) {
+                // Ajoutez badge si vous voulez
+            }
+            // Sauvegarde locale optionnelle
+            localStorage.setItem(`progress-${module}`, percent);
+        }
+
+        // Load saved progress on load (basic)
+        window.addEventListener('load', () => {
+            ['seo', 'reseaux', 'email', 'ads', 'analytics'].forEach(mod => {
+                const saved = localStorage.getItem(`progress-${mod}`);
+                if (saved) {
+                    const bar = document.getElementById(`progress-${mod}`);
+                    if (bar) bar.style.width = saved + '%';
+                }
+            });
+            // Fade-ins
+            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+        });
+    </script>
+</body>
+</html>
